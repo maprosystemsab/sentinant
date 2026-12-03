@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentinAnt – programmen till RobAnt</title>
+<meta name="description" content="SentinAnt och SentinAnt Lite: programmen som kör RobAnt från Mapro Systems. Kom igång och hämta programmet.">
+<link rel="icon" href="ikon.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="topp">
+  <img src="bilder/sentinant.png" alt="SentinAnt" width="800" height="233">
+  <p>Programmen som kör RobAnt, från Mapro Systems. Här står vad de gör och hur du kommer igång.</p>
+  <nav class="hopp">
+    <a href="#igang">Kom igång</a>
+    <a href="#programmen">Om programmen</a>
+    <a href="#jamfor">Lite eller SentinAnt?</a>
+  </nav>
+</header>
+
+<main>
+  <section class="del">
+    <h1>Ett program för roboten, i två versioner</h1>
+    <p class="ingress">SentinAnt är programmet du har på datorn för att sköta en RobAnt. Roboten och datorn pratar med varandra över en krypterad anslutning som fungerar över mobilnätet, så roboten kan stå var som helst.</p>
+    <p class="ingress">Med <strong>SentinAnt Lite</strong> kör du roboten själv, på distans. Med <strong>SentinAnt</strong> kör roboten själv: den patrullerar, bevakar och larmar, och du kan fortfarande ta över och köra när du vill.</p>
+  </section>
+
+  <section class="del" id="igang">
+    <h2>Kom igång i tre steg</h2>
+    <p class="ingress">Du behöver en dator med Windows 10 eller 11, eller Ubuntu 22.04 eller nyare. Roboten är redan inställd av oss.</p>
+    <ol class="guide">
+      <li>
+        <h3>Installera WireGuard</h3>
+        <p>WireGuard är den krypterade anslutningen mellan din dator och roboten.</p>
+        <ul>
+          <li><strong>Windows:</strong> hämta och installera från <a href="https://www.wireguard.com/install/" rel="noopener">wireguard.com/install</a>.</li>
+          <li><strong>Ubuntu:</strong> öppna en terminal och kör <code>sudo apt install wireguard</code></li>
+        </ul>
+      </li>
+      <li>
+        <h3>Lägg in filen du har fått av oss</h3>
+        <p>Mapro Systems skickar en fil till dig, oftast med namnet <code>mapro.conf</code>. Den är gjord för just din dator, så dela den inte med andra.</p>
+        <ul>
+          <li><strong>Windows:</strong> öppna WireGuard, välj <em>Importera tunnel(er) från fil</em>, peka ut filen och tryck <em>Aktivera</em>.</li>
+          <li><strong>Ubuntu:</strong> kör <code>sudo nmcli connection import type wireguard file ~/Hämtningar/mapro.conf</code></li>
+        </ul>
+        <p class="not">Har du inte fått någon fil än? Hör av dig till Mapro Systems, så gör vi en åt din dator.</p>
+      </li>
+      <li>
+        <h3>Installera programmet</h3>
+        <p><strong>SentinAnt Lite</strong> hämtar du här:</p>
+        <div class="knapprad">
+          <a class="knapp" href="hamta/SentinAnt-Lite-installation.exe">Lite för Windows</a>
+          <a class="knapp" href="hamta/sentinant-lite_amd64.deb">Lite för Linux (Ubuntu)</a>
+        </div>
+        <ul>
+          <li><strong>Windows:</strong> öppna filen. Varnar Windows, välj <em>Mer information</em> och sedan <em>Kör ändå</em>. Tryck <em>Installera</em>.</li>
+          <li><strong>Ubuntu:</strong> öppna filen och tryck <em>Installera</em>, eller kör <code>sudo apt install ./sentinant-lite_amd64.deb</code> i mappen Hämtningar.</li>
+        </ul>
+        <p><strong>SentinAnt</strong> (hela programmet) hämtas från vår nedladdningssida, som du når när WireGuard är igång. Lösenordet får du av Mapro Systems:</p>
+        <div class="knapprad">
+          <a class="knapp gul" href="https://mapro-nedladdning.duckdns.org/sentinant/" rel="noopener">Till SentinAnt (WireGuard och lösenord krävs)</a>
+        </div>
+      </li>
+    </ol>
+    <p class="version">När programmet är installerat finns det i programmenyn. Starta det och skriv in robotens adress, som du har fått av oss. Nya versioner installeras sedan inifrån programmet, med knappen <em>Uppdatera nu</em>.</p>
+  </section>
+
+  <section class="del" id="programmen">
+    <h2>Köra på distans</h2>
+    <p class="ingress">Båda versionerna är fjärrstyrning med handkontroll. Du ser vad roboten ser genom dess kamera, och batteri, fart och signal visas hela tiden medan du kör.</p>
+    <figure>
+      <img src="bilder/kor.jpg" alt="SentinAnt i körläge med kamerabild, larm, status och karta" width="1400" height="798">
+      <figcaption>Körläget i SentinAnt med robotens kamerabild: ett larm uppe till vänster, färdlinjerna, status med batteri och GPS, lidarns vy och kartan till höger.</figcaption>
+    </figure>
+  </section>
+
+  <section class="del">
+    <h2>Roboten kör själv</h2>
+    <p class="ingress">SentinAnt gör RobAnt till en självgående vaktpost och medhjälpare. Du ritar upp området på ett flygfoto och väljer uppdrag, sedan sköter roboten resten.</p>
+    <figure>
+      <img src="bilder/karta.jpg" alt="Kartan i SentinAnt med två robotar i patrull" width="1400" height="929">
+      <figcaption>Två robotar i lagpatrull (simulator). Gränsen för området är grön, förbjudna zoner röda och den planerade vägen orange.</figcaption>
+    </figure>
+    <div class="rutor">
+      <div class="kort"><h3>Uppdrag på kartan</h3><p>Gräns, förbjudna zoner och laddstation ritas på ett flygfoto. Välj patrull, slumpvis körning, punkt till punkt eller stilla bevakning.</p></div>
+      <div class="kort"><h3>Larm att agera på</h3><p>Kamera, värmekamera och 360° lidar arbetar tillsammans. Larmet säger vad, var och när, med bild, riktning och avstånd.</p></div>
+      <div class="kort"><h3>Kom hit och Follow me</h3><p>Kalla på roboten så kör den till dig, eller låt den följa efter dig i ditt spår och i din fart och bära utrustningen.</p></div>
+    </div>
+  </section>
+
+  <section class="del" id="jamfor">
+    <h2>Lite eller SentinAnt?</h2>
+    <table class="jamfor">
+      <thead><tr><th></th><th>SentinAnt Lite</th><th>SentinAnt</th></tr></thead>
+      <tbody>
+        <tr><td>Köra på distans med handkontroll och kamerabild</td><td class="ja">✓</td><td class="ja">✓</td></tr>
+        <tr><td>Status medan du kör: batteri, fart, signal</td><td class="ja">✓</td><td class="ja">✓</td></tr>
+        <tr><td>Uppdatering med en knapp</td><td class="ja">✓</td><td class="ja">✓</td></tr>
+        <tr><td>Karta med område, zoner och robotens väg</td><td class="nej">–</td><td class="ja">✓</td></tr>
+        <tr><td>Självgående uppdrag: patrull, bevakning, laddning</td><td class="nej">–</td><td class="ja">✓</td></tr>
+        <tr><td>Larm med bild vid personer och fordon</td><td class="nej">–</td><td class="ja">✓</td></tr>
+        <tr><td>Kom hit och Follow me</td><td class="nej">–</td><td class="ja">✓</td></tr>
+        <tr><td>Flera robotar samtidigt</td><td class="nej">–</td><td class="ja">✓</td></tr>
+        <tr><td>Platta, klocka och VR</td><td class="nej">–</td><td class="ja">✓</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>Roboten nås bara när WireGuard-anslutningen från Mapro Systems, eller er egen, är igång.</p>
+  <p>SentinAnt och SentinAnt Lite · Mapro Systems AB</p>
+</footer>
+</body>
+</html>
